@@ -44,6 +44,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);width:min(420px,calc(100% - 24px));background:var(--ink);color:var(--paper);padding:9px 14px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;border:2px dashed var(--gold)}
 #toast b{display:block;color:var(--gold);font-size:18px;line-height:1.2}
 .touch #toast{bottom:auto;top:140px}
+#site{position:fixed;left:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:9px;background:rgba(43,29,34,.72);color:#fff3dc;font-weight:700;font-size:14px;text-decoration:none}
+#site:hover{background:var(--teal)}
+#site:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#panel[style*="none"]~#site{display:none}
+@media(max-width:899px){body:not(.oyunda) #site{bottom:auto;top:52px}}
 #panel{position:fixed;inset:0;display:grid;align-items:end;justify-items:center;overflow:auto;padding:16px}
 .oyunda #panel{align-items:center;background:rgba(29,20,32,.5)}
 #box{width:min(520px,100%);background:var(--paper);border-radius:20px;padding:18px 20px 20px;box-shadow:0 8px 0 rgba(43,29,34,.55);outline:2px dashed var(--red);outline-offset:-8px}
@@ -84,6 +89,7 @@ details{margin:0 0 12px}summary{cursor:pointer;font-weight:700;padding:8px 0;min
 <div class="diff" role="group" aria-label="Zorluk"></div>
 <button class="go" id="start">Davul çalsın</button>
 </div></div>
+<a id="site" href="https://erenciracioglu-dotcom.github.io/" target="_blank" rel="noopener">Diğer projeler</a>
 <script type="module">
 import * as THREE from 'three';
 {
@@ -1251,7 +1257,7 @@ function frame(t){requestAnimationFrame(frame);const raw=(t-last)/1000,dt=Math.m
  Q.t+=dt;if(Q.auto&&mode==='play'&&Q.t>2){Q.t=0;if(Q.ms>20.5){if(Q.pr>.8){Q.pr=Math.max(.8,Q.pr*.84);size()}else if(sun.castShadow&&Q.ms>24)sun.castShadow=false}}
  if(mode==='play'&&!clock){schedule();pisir(4);if(stop>0)stop-=dt;else{acc+=dt;if(S.cin>0){acc=0;cinStep(dt)}else while(acc>=1/120&&mode==='play'&&!(S.cin>0)){step(1/120);acc-=1/120}}}else if(mode==='menu'&&S){S.t+=dt;const a=S.t*.4,L=S.L;L.ax=-Math.sin(a);L.ay=Math.cos(a);L.vx=L.ax*150;L.vy=L.ay*150;L.x=W/2+Math.cos(a)*120;L.y=H/2+Math.sin(a)*120;S.ch.forEach((p,i)=>{const q=a-(i+1)*.31;p.px=p.x;p.py=p.y;p.x=W/2+Math.cos(q)*120;p.y=H/2+Math.sin(q)*120;p.v=0;p.pop=0});cam.x=W/2;cam.y=H/2+(vh>vw?170/cam.z:-20);if(vw>vh)cam.x=W/2+250}
  shake=Math.max(0,shake-dt*40);draw(dt)}
-reset();['davul','eniste','babaanne','cocuk'].forEach(k=>join(k));requestAnimationFrame(frame);
+reset();['davul','eniste','babaanne','cocuk'].forEach(k=>join(k));S.txt.length=0;S.cs={};requestAnimationFrame(frame);
 
 /* ---- girdi ---- */
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(mode==='play'&&(k===' '||k.startsWith('arrow')))e.preventDefault();if(k==='m'&&!e.repeat)setMute(!mute);if(k===' '&&!e.repeat)hoppa();inp.keys[k]=1});
